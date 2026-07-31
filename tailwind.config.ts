@@ -33,9 +33,9 @@ const config: Config = {
         "ivory-dim":     "#8A7F72",
       },
       fontFamily: {
-        heading: ["var(--font-cormorant)", "Georgia", "serif"],
-        body:    ["var(--font-inter)", "system-ui", "sans-serif"],
-        mono:    ["var(--font-jb-mono)", "JetBrains Mono", "monospace"],
+        heading: ["Georgia", "serif"],
+        body:    ["system-ui", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "Roboto", "sans-serif"],
+        mono:    ["JetBrains Mono", "Menlo", "monospace"],
       },
       fontSize: {
         // Brutalist macro scale — temple display

@@ -58,7 +58,7 @@ export default function NoticesBanner() {
   if (dismissed || MOCK_NOTICES.length === 0) return null;
 
   const notice = MOCK_NOTICES[current];
-  const isEmergency = notice.type === "emergency";
+  const isEmergency = (notice.type as string) === "emergency";
 
   return (
     <div

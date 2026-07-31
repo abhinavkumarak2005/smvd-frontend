@@ -4,6 +4,7 @@
 // Completely independent from Bookings — matching backend's E-Undiyal architecture
 
 import { useState, useRef, useEffect } from "react";
+import { FileText, Mail, Heart, Lock } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -47,175 +48,124 @@ export default function DonationSection() {
   const displayAmount = amount === "" ? "₹0" : `₹${Number(amount).toLocaleString("en-IN")}`;
 
   return (
-    <section ref={sectionRef} id="donate" className="relative py-[var(--section-pad)] px-[var(--gutter)]">
+    <div className="relative w-full max-w-lg mx-auto">
       {/* Background glow */}
-      <div className="absolute bottom-0 right-0 w-[500px] h-[500px] rounded-full bg-saffron/5 blur-[120px] pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-[400px] rounded-full bg-saffron/10 blur-[100px] pointer-events-none" />
 
-      <div className="relative max-w-5xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
-          {/* Left — description */}
-          <div className="space-y-6">
-            <div className="reveal-item">
-              <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-saffron opacity-80 mb-3">
-                E-Undiyal
-              </p>
-              <h2 className="font-heading text-display-md text-ivory">
-                Offer your <span className="text-gold-gradient italic">devotion</span> digitally
-              </h2>
-            </div>
-
-            <p className="reveal-item font-body text-ivory-muted leading-relaxed text-base">
-              E-Undiyal is the temple&apos;s sacred digital donation system. Contribute to the divine welfare of Sri Manakula Vinayagar and receive an official donation receipt directly to your email.
-            </p>
-
-            {/* Benefits */}
-            <div className="reveal-item space-y-3">
-              {[
-                { icon: "📜", label: "80G Tax Certificate",      desc: "Eligible for income tax exemption under Section 80G" },
-                { icon: "📧", label: "Instant Digital Receipt",  desc: "PDF receipt delivered to your email immediately" },
-                { icon: "🙏", label: "Guest Donations Welcome",  desc: "No account required to make a donation" },
-                { icon: "🔐", label: "Secure Payment Gateway",   desc: "Razorpay-powered encrypted transactions" },
-              ].map(({ icon, label, desc }) => (
-                <div key={label} className="flex gap-3 items-start">
-                  <span className="text-xl shrink-0 mt-0.5">{icon}</span>
-                  <div>
-                    <p className="text-sm font-semibold text-ivory">{label}</p>
-                    <p className="text-xs text-ivory-dim mt-0.5">{desc}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            {/* Divider with ornament */}
-            <div className="reveal-item divider-ornament text-xs text-gold-dim font-mono tracking-widest uppercase">
-              ॐ श्री गणेशाय नमः
-            </div>
-          </div>
-
-          {/* Right — donation form */}
-          <div className="reveal-item glass rounded-card p-6 md:p-8 shadow-card-elevated">
-            {/* Amount display */}
-            <div className="text-center mb-6">
-              <p className="font-mono text-[10px] uppercase tracking-widest text-ivory-dim mb-1">Donation Amount</p>
-              <p className="font-heading text-5xl text-gold-primary font-light">
-                {displayAmount}
-              </p>
-              {amount && Number(amount) > 0 && (
-                <p className="text-xs text-ivory-dim mt-1 font-mono">
-                  {Number(amount).toLocaleString("en-IN", { style: "currency", currency: "INR" })}
-                </p>
-              )}
-            </div>
-
-            {/* Preset amounts */}
-            <div className="grid grid-cols-3 gap-2 mb-4">
-              {PRESET_AMOUNTS.map((val) => (
-                <button
-                  key={val}
-                  onClick={() => handlePreset(val)}
-                  className={`py-2.5 rounded-card text-sm font-medium transition-all duration-200 border ${
-                    amount === val && !custom
-                      ? "border-gold-primary bg-gold-primary/15 text-gold-primary shadow-gold-glow"
-                      : "border-white/8 text-ivory-dim hover:border-gold-dim"
-                  }`}
-                >
-                  ₹{val.toLocaleString("en-IN")}
-                </button>
-              ))}
-            </div>
-
-            {/* Custom amount */}
-            <button
-              onClick={() => { setCustom(true); setAmount(""); }}
-              className={`w-full mb-5 py-2.5 rounded-card text-sm border transition-all duration-200 ${
-                custom
-                  ? "border-saffron bg-saffron/10 text-saffron"
-                  : "border-white/8 text-ivory-dim hover:border-saffron/50"
-              }`}
-            >
-              {custom ? "Enter custom amount below" : "Enter custom amount"}
-            </button>
-
-            {custom && (
-              <div className="mb-5">
-                <div className="relative">
-                  <span className="absolute left-4 top-1/2 -translate-y-1/2 text-ivory-muted font-heading text-lg">₹</span>
-                  <input
-                    type="number"
-                    min={1}
-                    placeholder="Enter amount"
-                    value={amount}
-                    onChange={e => setAmount(e.target.value ? Number(e.target.value) : "")}
-                    className="input-divine w-full pl-9 pr-4 py-3 text-base"
-                    autoFocus
-                  />
-                </div>
-              </div>
-            )}
-
-            {/* Donor details */}
-            <div className="space-y-3 mb-5">
-              <div>
-                <label className="block text-xs text-ivory-dim mb-1.5">Full Name *</label>
-                <input
-                  type="text"
-                  placeholder="e.g. Anand Krishnamurthy"
-                  value={name}
-                  onChange={e => setName(e.target.value)}
-                  className="input-divine w-full px-4 py-2.5 text-sm"
-                />
-              </div>
-              <div>
-                <label className="block text-xs text-ivory-dim mb-1.5">Phone Number *</label>
-                <input
-                  type="tel"
-                  placeholder="+91 98765 43210"
-                  value={phone}
-                  onChange={e => setPhone(e.target.value)}
-                  className="input-divine w-full px-4 py-2.5 text-sm"
-                />
-              </div>
-              <div>
-                <label className="block text-xs text-ivory-dim mb-1.5">Email Address</label>
-                <input
-                  type="email"
-                  placeholder="for receipt delivery"
-                  value={email}
-                  onChange={e => setEmail(e.target.value)}
-                  className="input-divine w-full px-4 py-2.5 text-sm"
-                />
-              </div>
-            </div>
-
-            {/* 80G toggle */}
-            <label className="flex items-center gap-3 cursor-pointer mb-6 p-3 bg-bg-raised rounded-card border border-white/5">
-              <div
-                onClick={() => setWant80G(!want80G)}
-                className={`w-10 h-5 rounded-full relative transition-colors duration-300 ${want80G ? "bg-gold-primary" : "bg-white/10"}`}
-              >
-                <div className={`absolute top-0.5 left-0.5 w-4 h-4 bg-white rounded-full shadow transition-transform duration-300 ${want80G ? "translate-x-5" : ""}`} />
-              </div>
-              <div>
-                <p className="text-xs font-semibold text-ivory">Request 80G Tax Certificate</p>
-                <p className="text-[10px] text-ivory-dim mt-0.5">PAN details required for certificate issuance</p>
-              </div>
-            </label>
-
-            {/* Submit */}
-            <button
-              disabled={!amount || Number(amount) < 1 || !name || !phone}
-              onClick={() => alert("This is a UI demo. Payment integration coming soon!")}
-              className="btn-primary w-full py-3.5 text-base font-semibold disabled:opacity-40 disabled:cursor-not-allowed"
-            >
-              Donate {amount ? `₹${Number(amount).toLocaleString("en-IN")}` : ""} →
-            </button>
-
-            <p className="text-center text-[10px] text-ivory-dim mt-3 font-mono">
-              Secure · Encrypted · Instant Receipt
+      {/* Donation Form */}
+      <div className="relative glass rounded-3xl p-6 shadow-card-elevated border border-white/10 bg-[#1A1410]/80 backdrop-blur-xl">
+        
+        {/* Amount display */}
+        <div className="text-center mb-6">
+          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#D4AF37] mb-2 font-semibold">Select Offering Amount</p>
+          <div className="flex justify-center items-baseline gap-1">
+            <span className="font-heading text-3xl text-saffron/80">₹</span>
+            <p className="font-heading text-6xl text-saffron font-light tracking-tight">
+              {amount === "" ? "0" : Number(amount).toLocaleString("en-IN")}
             </p>
           </div>
         </div>
+
+        {/* Preset amounts */}
+        <div className="grid grid-cols-3 gap-3 mb-4">
+          {PRESET_AMOUNTS.map((val) => (
+            <button
+              key={val}
+              onClick={() => handlePreset(val)}
+              className={`py-3 rounded-xl text-sm font-semibold transition-all duration-300 border ${
+                amount === val && !custom
+                  ? "border-saffron bg-saffron/20 text-saffron shadow-[0_0_15px_rgba(212,175,55,0.3)] scale-105"
+                  : "border-white/10 bg-white/5 text-ivory-dim hover:border-saffron/50 hover:bg-white/10"
+              }`}
+            >
+              ₹{val.toLocaleString("en-IN")}
+            </button>
+          ))}
+        </div>
+
+        {/* Custom amount */}
+        <button
+          onClick={() => { setCustom(true); setAmount(""); }}
+          className={`w-full mb-6 py-3 rounded-xl text-sm font-medium border transition-all duration-300 ${
+            custom
+              ? "border-saffron bg-saffron/10 text-saffron"
+              : "border-white/10 bg-transparent text-ivory-dim hover:border-saffron/50 hover:bg-white/5"
+          }`}
+        >
+          {custom ? "Enter custom amount below" : "Or enter custom amount"}
+        </button>
+
+        {custom && (
+          <div className="mb-6 animate-in slide-in-from-top-2 fade-in duration-300">
+            <div className="relative">
+              <span className="absolute left-4 top-1/2 -translate-y-1/2 text-saffron font-heading text-xl">₹</span>
+              <input
+                type="number"
+                min={1}
+                placeholder="Enter amount"
+                value={amount}
+                onChange={e => setAmount(e.target.value ? Number(e.target.value) : "")}
+                className="w-full pl-10 pr-4 py-3.5 bg-black/40 border border-white/10 rounded-xl text-ivory text-lg focus:outline-none focus:border-saffron focus:ring-1 focus:ring-saffron transition-all"
+                autoFocus
+              />
+            </div>
+          </div>
+        )}
+
+        {/* Donor details (Compact Grid) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+          <div className="md:col-span-2">
+            <input
+              type="text"
+              placeholder="Full Name *"
+              value={name}
+              onChange={e => setName(e.target.value)}
+              className="w-full px-4 py-3 bg-black/20 border border-white/10 rounded-xl text-sm text-ivory placeholder:text-white/30 focus:outline-none focus:border-gold-primary transition-colors"
+            />
+          </div>
+          <div>
+            <input
+              type="tel"
+              placeholder="Phone Number *"
+              value={phone}
+              onChange={e => setPhone(e.target.value)}
+              className="w-full px-4 py-3 bg-black/20 border border-white/10 rounded-xl text-sm text-ivory placeholder:text-white/30 focus:outline-none focus:border-gold-primary transition-colors"
+            />
+          </div>
+          <div>
+            <input
+              type="email"
+              placeholder="Email (for receipt)"
+              value={email}
+              onChange={e => setEmail(e.target.value)}
+              className="w-full px-4 py-3 bg-black/20 border border-white/10 rounded-xl text-sm text-ivory placeholder:text-white/30 focus:outline-none focus:border-gold-primary transition-colors"
+            />
+          </div>
+        </div>
+
+        {/* 80G toggle */}
+        <label className="flex items-center gap-3 cursor-pointer mb-8 p-3.5 bg-black/30 rounded-xl border border-white/5 hover:border-white/10 transition-colors">
+          <div
+            onClick={() => setWant80G(!want80G)}
+            className={`w-11 h-6 rounded-full relative transition-colors duration-300 ${want80G ? "bg-saffron" : "bg-white/10"}`}
+          >
+            <div className={`absolute top-1 left-1 w-4 h-4 bg-white rounded-full shadow transition-transform duration-300 ${want80G ? "translate-x-5" : ""}`} />
+          </div>
+          <div>
+            <p className="text-sm font-medium text-ivory">Request 80G Tax Certificate</p>
+            <p className="text-[10px] text-ivory-dim mt-0.5">Eligible for income tax exemption under Section 80G</p>
+          </div>
+        </label>
+
+        {/* Submit */}
+        <button
+          disabled={!amount || Number(amount) < 1 || !name || !phone}
+          onClick={() => alert("This is a UI demo. Payment integration coming soon!")}
+          className="w-full py-4 rounded-xl bg-gradient-to-r from-[#8A1F11] to-[#5A1209] text-white text-base font-bold shadow-lg hover:shadow-xl hover:from-[#A02414] hover:to-[#70160B] transition-all disabled:opacity-50 disabled:cursor-not-allowed border border-[#D4AF37]/30"
+        >
+          Complete Donation {amount ? `(₹${Number(amount).toLocaleString("en-IN")})` : ""}
+        </button>
       </div>
-    </section>
+    </div>
   );
 }
